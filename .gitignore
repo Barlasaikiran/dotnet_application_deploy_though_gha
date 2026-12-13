@@ -16,5 +16,5 @@
 *.tfstate.backup
 
 # Sensitive files
-*.tfvars
+
 !terraform/example.tfvars
