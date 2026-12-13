@@ -1,0 +1,20 @@
+
+# .NET build folders
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfstate.backup
+
+# Sensitive files
+*.tfvars
+!terraform/example.tfvars
