@@ -53,7 +53,7 @@ jobs:
         run: terraform plan -out=tfplan
 
       - name: Terraform Apply
-        run: terraform apply -auto-approve tfplan
+        run: terraform apply -auto-approve --var-file=./Terraform/env/Devm/dev.tfvars
 
   # JOB 2: Build and Deploy Application
   build-and-deploy:
