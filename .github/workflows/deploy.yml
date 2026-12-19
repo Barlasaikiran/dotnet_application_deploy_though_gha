@@ -44,9 +44,16 @@ jobs:
         uses: hashicorp/setup-terraform@v3
 
       - name: Terraform Init
-        working-directory: .
-        run: terraform init
+        working-directory: Terraform
+        run: terraform init 
 
+      - name: Terraform Validate
+        working-directory: Terraform
+        run: terraform validate
+
+      - name: Terraform Plan
+        working-directory: Terraform
+        run: terraform plan -var-file="env/Devm/dev.tfvars"
 
       - name: Terraform Apply
         working-directory: Terraform
