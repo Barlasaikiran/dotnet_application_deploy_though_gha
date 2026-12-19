@@ -45,14 +45,12 @@ jobs:
 
       - name: Terraform Init
         working-directory: .
-        run: terraform -chdir=Terraform init
+        run: terraform init
 
 
       - name: Terraform Apply
         run: |
-          terraform -chdir=Terraform apply \
-            -auto-approve \
-            -var-file="env/Devm/dev.tfvars"
+          terraform apply -auto-approve -var-file="Terraform/env/Devm/dev.tfvars"
 
   # JOB 2: Build and Deploy Application
   build-and-deploy:
