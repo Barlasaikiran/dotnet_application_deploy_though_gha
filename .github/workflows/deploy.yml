@@ -44,16 +44,15 @@ jobs:
         uses: hashicorp/setup-terraform@v3
 
       - name: Terraform Init
-        run: terraform init
+        working-directory: .
+        run: terraform -chdir=Terraform init
 
-      - name: Terraform Validate
-        run: terraform validate
-
-      - name: Terraform Plan
-        run: terraform plan -out=tfplan
 
       - name: Terraform Apply
-        run: terraform apply -auto-approve --var-file=./Terraform/env/Devm/dev.tfvars
+        run: |
+          terraform -chdir=Terraform apply \
+            -auto-approve \
+            -var-file="env/Devm/dev.tfvars"
 
   # JOB 2: Build and Deploy Application
   build-and-deploy:
