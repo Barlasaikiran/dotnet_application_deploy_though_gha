@@ -27,7 +27,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: terraform/environments/dev
+        working-directory: Terraform/env/Devm
 
     steps:
       - name: Checkout repository
